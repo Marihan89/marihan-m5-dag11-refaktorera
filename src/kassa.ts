@@ -14,7 +14,7 @@ export function nollstallKvittonummer(): void {
 export function beraknaOrder(radd: KassaRad[], kundKud: string): Order {
     let delsumma = 0
     let m = 0
-    let rab = 0
+    let rabatt = 0
     const rader2: { namn: string; summa: number }[] = []
     for (let i = 0; i < radd.length; i++) {
         let x = radd[i]
@@ -43,24 +43,24 @@ export function beraknaOrder(radd: KassaRad[], kundKud: string): Order {
         rader2.push({ namn: x.namn, summa: Math.round(s * 100) / 100 })
     }
     if (kundKud === 'STUDENT') {
-        rab = delsumma * 0.1
+        rabatt = delsumma * 0.1
     } else if (kundKud === 'VÄNNER') {
         if (delsumma) {
-            rab = delsumma * 0.15
+            rabatt = delsumma * 0.15
         } else {
-            rab = 0
+            rabatt = 0
         }
     } else {
-        rab = 0
+        rabatt = 0
     }
-    let ratt = m - m * (rab / delsumma)
+    let ratt = m - m * (rabatt / delsumma)
     if (delsumma === 0) {
         ratt = 0
     }
-    let t = delsumma - rab
+    let t = delsumma - rabatt
     return {
         delsumma: Math.round(delsumma * 100) / 100,
-        rabatt: Math.round(rab * 100) / 100,
+        rabatt: Math.round(rabatt * 100) / 100,
         moms: Math.round(ratt * 100) / 100,
         total: Math.round(t * 100) / 100,
         rader: rader2
