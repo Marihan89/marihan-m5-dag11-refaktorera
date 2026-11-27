@@ -23,9 +23,11 @@ Skriv minst åtta. En kodlukt är något som gör koden svår att läsa, ändra 
 
 Vilka moduler vill jag ha, och vad ansvarar varje för? (Plan FÖRE du kodar.)
 
-| Modul | Ansvar |
-| ----- | ------ |
-|       |        |
+| Modul   | Ansvar                                             |
+| ------- | -------------------------------------------------- | ------------ |
+| Dishes  | Create , search , add, remove , update , dishes    | sokRatter    |
+| Recipts | calculate discounts , totalcost , vat              | skapaKvitto  |
+| Order   | manage and collect order data , view order details | beraknaOrder |
 
 ## 3. Det jag valde bort
 
