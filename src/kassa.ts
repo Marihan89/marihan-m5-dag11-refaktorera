@@ -15,7 +15,7 @@ export function beraknaOrder(radd: KassaRad[], kundKud: string): Order {
     let delsumma = 0
     let moms = 0
     let rabatt = 0
-    const rader2: { namn: string; summa: number }[] = []
+    const rader: { namn: string; summa: number }[] = []
     for (let i = 0; i < radd.length; i++) {
         let x = radd[i]
         let s = x.pris * x.antal
@@ -40,7 +40,7 @@ export function beraknaOrder(radd: KassaRad[], kundKud: string): Order {
                 }
             }
         }
-        rader2.push({ namn: x.namn, summa: Math.round(s * 100) / 100 })
+        rader.push({ namn: x.namn, summa: Math.round(s * 100) / 100 })
     }
     if (kundKud === 'STUDENT') {
         rabatt = delsumma * 0.1
@@ -57,13 +57,13 @@ export function beraknaOrder(radd: KassaRad[], kundKud: string): Order {
     if (delsumma === 0) {
         ratt = 0
     }
-    let t = delsumma - rabatt
+    let total = delsumma - rabatt
     return {
         delsumma: Math.round(delsumma * 100) / 100,
         rabatt: Math.round(rabatt * 100) / 100,
         moms: Math.round(ratt * 100) / 100,
-        total: Math.round(t * 100) / 100,
-        rader: rader2
+        total: Math.round(total * 100) / 100,
+        rader: rader
     }
 }
 
