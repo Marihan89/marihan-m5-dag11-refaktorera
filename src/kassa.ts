@@ -92,26 +92,26 @@ export function skapaKvitto(r: KassaRad[], k: string): string {
 }
 
 export function sokRatter<T extends Sokbar>(
-    m: T[],
+    meny: T[],
     q: string,
-    f?: string | null
+    filter?: string | null
 ): T[] {
     const res: T[] = []
     const qq = q.trim().toLowerCase()
-    for (let i = 0; i < m.length; i++) {
+    for (let i = 0; i < meny.length; i++) {
         let ok = true
         if (qq != '') {
-            if (m[i].namn.toLowerCase().indexOf(qq) === -1) {
+            if (meny[i].namn.toLowerCase().indexOf(qq) === -1) {
                 ok = false
             }
         }
-        if (f != undefined && f != 'alla') {
-            if (m[i].kategori != f) {
+        if (filter != undefined && filter != 'alla') {
+            if (meny[i].kategori != filter) {
                 ok = false
             }
         }
         if (ok) {
-            res.push(m[i])
+            res.push(meny[i])
         }
     }
     for (let a = 0; a < res.length; a++) {
