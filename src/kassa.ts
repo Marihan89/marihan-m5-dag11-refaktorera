@@ -4,7 +4,7 @@
 // OBS: momssatserna och koderna är påhittade för övningen.
 
 import type { KassaRad, Order, Sokbar } from './typer'
-
+import * as Constants from './constants'
 let nummer = 0
 
 export function nollstallKvittonummer(): void {
@@ -20,22 +20,37 @@ export function beraknaOrder(radd: KassaRad[], kundKud: string): Order {
         let x = radd[i]
         let summa = x.pris * x.antal
         if (x.antal >= 10) {
-            summa = summa - summa * 0.05
+            summa = summa - summa * Constants.Quantity_DISCOUNT
         }
         delsumma = delsumma + summa
         if (x.kategori === 'present') {
-            moms = moms + (summa * 0.25) / 1.25
+            moms =
+                moms +
+                (summa * Constants.CATEGORY_VAT.other) /
+                    Constants.VAT_DIVISOR.standard
         } else {
             if (x.kategori === 'bakverk') {
-                moms = moms + (summa * 0.12) / 1.12
+                moms =
+                    moms +
+                    (summa * Constants.CATEGORY_VAT.bakverk) /
+                        Constants.VAT_DIVISOR.reduced
             } else {
                 if (x.kategori === 'lunch') {
-                    moms = moms + (summa * 0.12) / 1.12
+                    moms =
+                        moms +
+                        (summa * Constants.CATEGORY_VAT.lunch) /
+                            Constants.VAT_DIVISOR.reduced
                 } else {
                     if (x.kategori === 'dryck') {
-                        moms = moms + (summa * 0.12) / 1.12
+                        moms =
+                            moms +
+                            (summa * Constants.CATEGORY_VAT.dryck) /
+                                Constants.VAT_DIVISOR.reduced
                     } else {
-                        moms = moms + (summa * 0.25) / 1.25
+                        moms =
+                            moms +
+                            (summa * Constants.CATEGORY_VAT.other) /
+                                Constants.VAT_DIVISOR.standard
                     }
                 }
             }
@@ -43,10 +58,10 @@ export function beraknaOrder(radd: KassaRad[], kundKud: string): Order {
         rader.push({ namn: x.namn, summa: Math.round(summa * 100) / 100 })
     }
     if (kundKud === 'STUDENT') {
-        rabatt = delsumma * 0.1
+        rabatt = delsumma * Constants.SUBTOTAL_DISCOUNT.STUDENT
     } else if (kundKud === 'VÄNNER') {
         if (delsumma) {
-            rabatt = delsumma * 0.15
+            rabatt = delsumma * Constants.SUBTOTAL_DISCOUNT.VÄNNER
         } else {
             rabatt = 0
         }
@@ -73,7 +88,7 @@ export function skapaKvitto(r: KassaRad[], k: string): string {
     let s = 'KAFÉ KARDEMUMMA\n'
     s =
         s +
-        'Kvitto nummer ' +
+        'Kvitto nr ' +
         (nummer < 10 ? '00' + nummer : nummer < 100 ? '0' + nummer : nummer) +
         '\n'
     s = s + '----------------\n'
