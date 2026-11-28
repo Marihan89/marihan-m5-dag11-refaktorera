@@ -5,10 +5,10 @@
 
 import type { KassaRad, Order, Sokbar } from './typer'
 
-let nr = 0
+let nummer = 0
 
 export function nollstallKvittonummer(): void {
-    nr = 0
+    nummer = 0
 }
 
 export function beraknaOrder(radd: KassaRad[], kundKud: string): Order {
@@ -18,29 +18,29 @@ export function beraknaOrder(radd: KassaRad[], kundKud: string): Order {
     const rader: { namn: string; summa: number }[] = []
     for (let i = 0; i < radd.length; i++) {
         let x = radd[i]
-        let s = x.pris * x.antal
+        let summa = x.pris * x.antal
         if (x.antal >= 10) {
-            s = s - s * 0.05
+            summa = summa - summa * 0.05
         }
-        delsumma = delsumma + s
+        delsumma = delsumma + summa
         if (x.kategori === 'present') {
-            moms = moms + (s * 0.25) / 1.25
+            moms = moms + (summa * 0.25) / 1.25
         } else {
             if (x.kategori === 'bakverk') {
-                moms = moms + (s * 0.12) / 1.12
+                moms = moms + (summa * 0.12) / 1.12
             } else {
                 if (x.kategori === 'lunch') {
-                    moms = moms + (s * 0.12) / 1.12
+                    moms = moms + (summa * 0.12) / 1.12
                 } else {
                     if (x.kategori === 'dryck') {
-                        moms = moms + (s * 0.12) / 1.12
+                        moms = moms + (summa * 0.12) / 1.12
                     } else {
-                        moms = moms + (s * 0.25) / 1.25
+                        moms = moms + (summa * 0.25) / 1.25
                     }
                 }
             }
         }
-        rader.push({ namn: x.namn, summa: Math.round(s * 100) / 100 })
+        rader.push({ namn: x.namn, summa: Math.round(summa * 100) / 100 })
     }
     if (kundKud === 'STUDENT') {
         rabatt = delsumma * 0.1
@@ -68,13 +68,13 @@ export function beraknaOrder(radd: KassaRad[], kundKud: string): Order {
 }
 
 export function skapaKvitto(r: KassaRad[], k: string): string {
-    nr = nr + 1
+    nummer = nummer + 1
     const o = beraknaOrder(r, k)
     let s = 'KAFÉ KARDEMUMMA\n'
     s =
         s +
-        'Kvitto nr ' +
-        (nr < 10 ? '00' + nr : nr < 100 ? '0' + nr : nr) +
+        'Kvitto nummer ' +
+        (nummer < 10 ? '00' + nummer : nummer < 100 ? '0' + nummer : nummer) +
         '\n'
     s = s + '----------------\n'
     for (let i = 0; i < o.rader.length; i++) {
