@@ -60,7 +60,7 @@ export function beraknaOrder(radd: KassaRad[], kundKud: string): Order {
     if (kundKud === 'STUDENT') {
         rabatt = delsumma * Constants.SUBTOTAL_DISCOUNT.STUDENT
     } else if (kundKud === 'VÄNNER') {
-        if (delsumma) {
+        if (delsumma >= 100) {
             rabatt = delsumma * Constants.SUBTOTAL_DISCOUNT.VÄNNER
         } else {
             rabatt = 0
